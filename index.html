@@ -1,0 +1,2648 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Youssef Ahmed Mohamed — Portfolio</title>
+
+  <!-- Complete Self-Contained Glassmorphism Bento Grid Design System -->
+  <style>
+    :root {
+      --bg-canvas: #060913;
+      --bg-surface-1: rgba(15, 22, 41, 0.58);
+      --bg-surface-2: rgba(21, 30, 56, 0.70);
+      --bg-surface-3: rgba(9, 14, 28, 0.72);
+      --bg-glass-highlight: linear-gradient(
+        150deg,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0.04) 42%,
+        rgba(255, 255, 255, 0.01) 100%
+      );
+
+      --border-hairline: rgba(226, 238, 255, 0.18);
+      --border-elevated: rgba(165, 180, 252, 0.48);
+      --border-teal: rgba(94, 234, 212, 0.44);
+      --border-gold: rgba(253, 224, 71, 0.44);
+
+      --ink-primary: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --ink-muted: #94a3b8;
+
+      --accent-violet: #7c6cf0;
+      --accent-violet-light: #c4b5fd;
+      --accent-teal: #2dd4bf;
+      --accent-teal-light: #99f6e4;
+      --accent-gold: #fbbf24;
+      --accent-gold-light: #fde68a;
+      --accent-rose: #fb7185;
+
+      --r-2xl: 26px;
+      --r-xl: 20px;
+      --r-lg: 14px;
+      --r-md: 10px;
+      --r-pill: 999px;
+
+      --shadow-bento:
+        0 24px 56px -14px rgba(1, 5, 18, 0.78),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+      --shadow-bento-hover:
+        0 30px 68px -12px rgba(1, 5, 18, 0.90),
+        0 0 0 1px rgba(165, 180, 252, 0.28),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.24);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      background-image:
+        radial-gradient(ellipse 76% 48% at 10% 4%, rgba(124, 108, 240, 0.28), transparent 68%),
+        radial-gradient(ellipse 68% 44% at 90% 10%, rgba(45, 212, 191, 0.20), transparent 66%),
+        radial-gradient(ellipse 64% 42% at 54% 96%, rgba(99, 102, 241, 0.16), transparent 72%),
+        linear-gradient(165deg, #090e1e 0%, #060913 55%, #091124 100%);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+    }
+
+    /* Ambient glowing orbs behind frosted glass tiles */
+    .glass-orb-field {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .glass-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(88px);
+      opacity: 0.42;
+    }
+
+    .glass-orb.orb-violet {
+      width: 420px;
+      height: 420px;
+      top: -90px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(124, 108, 240, 0.65), transparent 72%);
+    }
+
+    .glass-orb.orb-teal {
+      width: 380px;
+      height: 380px;
+      top: 18%;
+      right: -90px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.50), transparent 72%);
+    }
+
+    .glass-orb.orb-gold {
+      width: 340px;
+      height: 340px;
+      bottom: -80px;
+      left: 24%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.28), transparent 74%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(226, 238, 255, 0.11) 1px, transparent 1px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 95%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 95%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .ar-touch {
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-family: "Tahoma", "Noto Sans Arabic", "Segoe UI", sans-serif;
+    }
+
+    .page-shell {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 16px 14px 68px;
+    }
+
+    @media (min-width: 640px) {
+      .page-shell {
+        padding: 24px 22px 80px;
+      }
+    }
+
+    /* Sticky Glass Navigation Bar */
+    .glass-nav {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px 10px 18px;
+      margin-bottom: 22px;
+      border-radius: var(--r-xl);
+      background: rgba(14, 21, 41, 0.72);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 16px 40px rgba(1, 5, 18, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .brand-monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #060913;
+      background: linear-gradient(135deg, var(--accent-violet-light), var(--accent-teal));
+      box-shadow: 0 8px 22px rgba(124, 108, 240, 0.38);
+      flex-shrink: 0;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-pill {
+      padding: 7px 12px;
+      border-radius: var(--r-md);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill:focus-visible {
+      background: rgba(255, 255, 255, 0.11);
+      color: #ffffff;
+      outline: none;
+    }
+
+    /* Bento Grid Layout */
+    .bento-board {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 920px) {
+      .bento-board {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .span-7 { grid-column: span 7; }
+      .span-5 { grid-column: span 5; }
+      .span-12 { grid-column: span 12; }
+    }
+
+    .profile-stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 920px) {
+      .profile-stack-col {
+        gap: 22px;
+      }
+    }
+
+    /* Frosted Glass Bento Card */
+    .bento-tile {
+      position: relative;
+      border-radius: var(--r-2xl);
+      background:
+        var(--bg-glass-highlight),
+        linear-gradient(160deg, rgba(22, 31, 58, 0.66) 0%, rgba(11, 16, 32, 0.78) 100%);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--border-hairline);
+      padding: 22px;
+      box-shadow: var(--shadow-bento);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    @media (min-width: 640px) {
+      .bento-tile {
+        padding: 26px;
+      }
+    }
+
+    .bento-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-elevated);
+      box-shadow: var(--shadow-bento-hover);
+    }
+
+    /* Clean Name-Only Hero Card */
+    .hero-name-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 240px;
+      background:
+        linear-gradient(145deg, rgba(124, 108, 240, 0.16) 0%, rgba(255, 255, 255, 0.03) 52%, rgba(45, 212, 191, 0.09) 100%),
+        linear-gradient(160deg, rgba(22, 31, 58, 0.70) 0%, rgba(11, 16, 32, 0.82) 100%);
+    }
+
+    .display-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.95rem, 4.1vw, 2.95rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      background: linear-gradient(130deg, #ffffff 10%, #e2e8f0 55%, var(--accent-violet-light) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-ar-name {
+      margin: 0 0 24px;
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      font-weight: 700;
+      color: var(--accent-teal-light);
+    }
+
+    /* Standalone Profile Spotlight Tile */
+    .profile-spotlight-tile {
+      border-color: rgba(196, 181, 253, 0.32);
+      background:
+        linear-gradient(155deg, rgba(196, 181, 253, 0.13) 0%, rgba(255, 255, 255, 0.03) 48%, rgba(45, 212, 191, 0.06) 100%),
+        linear-gradient(165deg, rgba(24, 34, 64, 0.70) 0%, rgba(11, 16, 32, 0.82) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .spotlight-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .spotlight-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--r-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent-violet-light);
+      background: rgba(124, 108, 240, 0.18);
+      border: 1px solid rgba(196, 181, 253, 0.36);
+    }
+
+    .spotlight-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+    }
+
+    /* Hogwarts Broomstick Chase Game Tile */
+    .snitch-game-tile {
+      border-color: rgba(253, 224, 71, 0.34);
+      background:
+        linear-gradient(155deg, rgba(251, 191, 36, 0.12) 0%, rgba(124, 108, 240, 0.09) 50%, rgba(255, 255, 255, 0.02) 100%),
+        linear-gradient(165deg, rgba(22, 30, 58, 0.76) 0%, rgba(9, 13, 28, 0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .snitch-game-tile:hover {
+      border-color: rgba(253, 224, 71, 0.58);
+    }
+
+    .snitch-hud {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .snitch-stat-box {
+      padding: 7px 10px;
+      border-radius: var(--r-md);
+      background: rgba(8, 12, 26, 0.68);
+      border: 1px solid rgba(226, 238, 255, 0.15);
+      text-align: center;
+    }
+
+    .snitch-stat-label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .snitch-stat-val {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+      font-variant-numeric: tabular-nums;
+      margin-top: 1px;
+    }
+
+    .snitch-stat-val.combo-hot {
+      color: var(--accent-teal-light);
+    }
+
+    .snitch-arena-wrap {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 20%, rgba(251, 191, 36, 0.16), transparent 62%),
+        radial-gradient(circle at 18% 78%, rgba(16, 185, 129, 0.16), transparent 58%),
+        radial-gradient(circle at 22% 24%, rgba(124, 108, 240, 0.24), transparent 60%),
+        rgba(6, 9, 20, 0.92);
+      border: 1px solid rgba(253, 224, 71, 0.30);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .snitch-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: ns-resize;
+    }
+
+    .snitch-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      background: rgba(6, 9, 20, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.22s ease;
+    }
+
+    .snitch-overlay[hidden] {
+      display: none;
+    }
+
+    .snitch-overlay-title {
+      margin: 0 0 5px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent-gold-light);
+    }
+
+    .snitch-overlay-sub {
+      margin: 0 0 13px;
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+      max-width: 270px;
+    }
+
+    .snitch-play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 8px 20px;
+      border-radius: var(--r-pill);
+      border: 1px solid rgba(253, 224, 71, 0.60);
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #060913;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.38);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .snitch-play-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* Typography & Section Headers */
+    .eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 6px;
+    }
+
+    .eyebrow.violet {
+      color: var(--accent-violet-light);
+    }
+
+    .eyebrow.gold {
+      color: var(--accent-gold);
+    }
+
+    .eyebrow-ar {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--ink-muted);
+    }
+
+    .tile-heading {
+      margin: 0;
+      font-size: clamp(1.24rem, 2.2vw, 1.56rem);
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .lead-text {
+      margin: 0 0 10px;
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+    }
+
+    .sub-text {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* Action Buttons & Prominent Photo Upload Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .action-btn,
+    .ghost-btn,
+    .picker-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: var(--r-lg);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease, filter 0.2s ease;
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, var(--accent-violet), #5848e5);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.20);
+      box-shadow: 0 10px 24px rgba(88, 72, 229, 0.40);
+    }
+
+    .action-btn:hover {
+      filter: brightness(1.09);
+      transform: translateY(-1px);
+    }
+
+    .ghost-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-primary);
+      border-color: var(--border-hairline);
+      backdrop-filter: blur(10px);
+    }
+
+    .ghost-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--border-elevated);
+    }
+
+    .picker-chip {
+      min-height: 36px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      border-radius: var(--r-md);
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.22), rgba(124, 108, 240, 0.22));
+      color: #ffffff;
+      border: 1px solid var(--border-teal);
+      box-shadow: 0 6px 16px rgba(45, 212, 191, 0.16);
+    }
+
+    .picker-chip:hover {
+      background: linear-gradient(135deg, rgba(45, 212, 191, 0.34), rgba(124, 108, 240, 0.34));
+      border-color: #99f6e4;
+      transform: translateY(-1px);
+    }
+
+    .sr-file-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Media Containers & Empty Upload Slots */
+    .media-well {
+      position: relative;
+      width: 100%;
+      border-radius: var(--r-xl);
+      background:
+        radial-gradient(circle at 50% 18%, rgba(124, 108, 240, 0.14), transparent 72%),
+        var(--bg-surface-3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .media-well.profile-well {
+      min-height: 290px;
+      max-height: 390px;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(196, 181, 253, 0.18), transparent 70%),
+        rgba(8, 12, 24, 0.78);
+      border-color: rgba(196, 181, 253, 0.28);
+    }
+
+    .media-well.interest-well {
+      min-height: 245px;
+      max-height: 325px;
+    }
+
+    .media-well.cert-well {
+      min-height: 290px;
+      max-height: 540px;
+    }
+
+    .media-well.zoomable {
+      cursor: zoom-in;
+    }
+
+    .media-well.zoomable:hover {
+      border-color: var(--border-elevated);
+      box-shadow: 0 14px 32px rgba(1, 5, 18, 0.72);
+    }
+
+    .media-well img {
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: var(--r-md);
+      transition: transform 0.26s ease;
+    }
+
+    .media-well img[hidden] {
+      display: none !important;
+    }
+
+    .media-well.zoomable:hover img {
+      transform: scale(1.015);
+    }
+
+    .profile-well img {
+      max-height: 362px;
+    }
+
+    .interest-well img {
+      max-height: 300px;
+    }
+
+    .cert-well img {
+      max-height: 515px;
+      background: #ffffff;
+    }
+
+    .empty-slot {
+      width: 100%;
+      min-height: 215px;
+      padding: 20px 14px;
+      border-radius: var(--r-lg);
+      border: 1.5px dashed rgba(94, 234, 212, 0.34);
+      background: rgba(18, 26, 48, 0.68);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .empty-slot:hover {
+      border-color: var(--accent-teal);
+      background: rgba(24, 35, 64, 0.82);
+    }
+
+    .empty-slot[hidden] {
+      display: none !important;
+    }
+
+    .monogram-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(124, 108, 240, 0.48), rgba(45, 212, 191, 0.36));
+      border: 1px solid var(--border-elevated);
+    }
+
+    .asset-badge {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: var(--r-pill);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-teal-light);
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(94, 234, 212, 0.28);
+    }
+
+    .empty-title {
+      margin: 2px 0 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .empty-sub {
+      margin: 0;
+      font-size: 0.79rem;
+      color: var(--ink-muted);
+      max-width: 240px;
+    }
+
+    .caption-line {
+      display: block;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Section Header Divider */
+    .tile-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* Technical Skills & Explicit Deterministic Progress Bars */
+    .skills-matrix {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .skills-matrix {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .skill-node.span-full {
+        grid-column: span 2;
+      }
+    }
+
+    .skill-node {
+      padding: 16px 18px;
+      border-radius: var(--r-xl);
+      background: var(--bg-surface-3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.22s ease;
+    }
+
+    .skill-node:hover {
+      border-color: var(--border-elevated);
+    }
+
+    .skill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .skill-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .skill-pct {
+      padding: 3px 11px;
+      border-radius: var(--r-pill);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--accent-teal-light);
+      background: rgba(45, 212, 191, 0.16);
+      border: 1px solid rgba(94, 234, 212, 0.34);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .skill-note {
+      font-size: 0.81rem;
+      color: var(--ink-muted);
+      margin-bottom: 11px;
+    }
+
+    .meter-rail {
+      display: block;
+      width: 100%;
+      height: 11px;
+      border-radius: var(--r-pill);
+      background: rgba(226, 238, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .meter-bar {
+      display: block;
+      height: 100%;
+      min-width: 12px;
+      border-radius: var(--r-pill);
+      background: linear-gradient(90deg, #7c6cf0 0%, #2dd4bf 100%);
+      box-shadow: 0 0 14px rgba(45, 212, 191, 0.42);
+    }
+
+    .meter-bar.gold-grad {
+      background: linear-gradient(90deg, #fbbf24 0%, #2dd4bf 100%);
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.38);
+    }
+
+    .approach-callout {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: var(--r-lg);
+      background: linear-gradient(90deg, rgba(124, 108, 240, 0.14), rgba(45, 212, 191, 0.08));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(196, 181, 253, 0.28);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Harry Potter & Reading Cards */
+    .interests-trio {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .interests-trio {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .interest-card {
+      background: var(--bg-surface-3);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--r-xl);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+      transition: border-color 0.24s ease, transform 0.24s ease;
+    }
+
+    .interest-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-2px);
+    }
+
+    .interest-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .interest-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .interest-kicker.teal {
+      color: var(--accent-teal);
+    }
+
+    .interest-kicker.violet {
+      color: var(--accent-violet-light);
+    }
+
+    .card-heading {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    /* Certificate Section */
+    .cert-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 920px) {
+      .cert-split {
+        grid-template-columns: minmax(0, 1.44fr) minmax(0, 0.56fr);
+      }
+    }
+
+    .cert-info-panel {
+      padding: 18px;
+      border-radius: var(--r-xl);
+      background: var(--bg-surface-3);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Direct Contact Cards */
+    .contact-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .contact-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .contact-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 20px;
+      border-radius: var(--r-xl);
+      background: var(--bg-surface-3);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.10);
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .contact-tile:hover {
+      border-color: var(--border-teal);
+      background: rgba(20, 30, 56, 0.80);
+      transform: translateY(-2px);
+    }
+
+    .contact-channel {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 4px;
+    }
+
+    .contact-channel.ig {
+      color: var(--accent-violet-light);
+    }
+
+    .contact-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      word-break: break-word;
+    }
+
+    .contact-cta {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-teal);
+      white-space: nowrap;
+    }
+
+    /* Full-Resolution Lightbox Modal */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(3, 7, 18, 0.84);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      padding: 16px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .lightbox-overlay.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-dialog {
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      background: var(--bg-glass-highlight), rgba(16, 24, 46, 0.88);
+      backdrop-filter: blur(24px) saturate(165%);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      border: 1px solid var(--border-elevated);
+      border-radius: var(--r-2xl);
+      padding: 16px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 30px 76px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+      transform: scale(0.96);
+      transition: transform 0.22s ease;
+    }
+
+    .lightbox-overlay.open .lightbox-dialog {
+      transform: scale(1);
+    }
+
+    .lightbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .lightbox-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .lightbox-sub {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .lightbox-close {
+      min-width: 44px;
+      height: 38px;
+      padding: 0 13px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface-3);
+      color: var(--ink-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(251, 113, 133, 0.18);
+      border-color: var(--accent-rose);
+      color: #ffe4e6;
+    }
+
+    .lightbox-viewport {
+      flex: 1;
+      overflow: auto;
+      border-radius: var(--r-xl);
+      background: var(--bg-surface-3);
+      border: 1px solid var(--border-hairline);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-viewport img {
+      max-width: 100%;
+      max-height: 72vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--r-md);
+    }
+
+    /* Toast Notification Banner */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 80;
+      padding: 11px 20px;
+      border-radius: var(--r-pill);
+      background: rgba(18, 26, 48, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-teal);
+      color: var(--ink-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .page-footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Glowing Orbs Behind Frosted Glass Tiles -->
+  <div class="glass-orb-field" aria-hidden="true">
+    <span class="glass-orb orb-violet"></span>
+    <span class="glass-orb orb-teal"></span>
+    <span class="glass-orb orb-gold"></span>
+  </div>
+
+  <div class="page-shell">
+    <!-- Sticky Glass Header -->
+    <header class="glass-nav">
+      <a href="#about" class="brand-lockup">
+        <span class="brand-monogram">YA</span>
+        <span>Youssef Ahmed Mohamed</span>
+      </a>
+      <nav class="nav-pills" aria-label="Primary navigation">
+        <a href="#about" class="nav-pill">Name</a>
+        <a href="#profile-spotlight" class="nav-pill">Photo</a>
+        <a href="#snitch-game" class="nav-pill">Broomstick Duel</a>
+        <a href="#skills" class="nav-pill">Skills</a>
+        <a href="#interests" class="nav-pill">Harry Potter</a>
+        <a href="#certificate" class="nav-pill">Cisco Cert</a>
+        <a href="#contact" class="nav-pill">Contact</a>
+      </nav>
+    </header>
+
+    <main class="bento-board">
+      <!-- 1. Clean Hero Bento Card (Displays ONLY Name in English and Arabic) -->
+      <section id="about" class="bento-tile hero-name-tile span-7" aria-labelledby="hero-heading">
+        <h1 id="hero-heading" class="display-title">Youssef Ahmed Mohamed</h1>
+        <p class="hero-ar-name ar-touch">يوسف أحمد محمد</p>
+
+        <div class="btn-group">
+          <a href="#profile-spotlight" class="action-btn">Upload Photo</a>
+          <a href="#skills" class="ghost-btn">Skills</a>
+          <a href="#snitch-game" class="ghost-btn">Play Broomstick Duel</a>
+          <a href="#interests" class="ghost-btn">Harry Potter</a>
+          <a href="#contact" class="ghost-btn">Contact</a>
+        </div>
+      </section>
+
+      <!-- Right Column Stack: 2. Standalone Profile Photo Spotlight + 3. Hogwarts Broomstick Chase Game -->
+      <div class="profile-stack-col span-5">
+        <!-- 2. Standalone Profile Photo Spotlight Card -->
+        <section id="profile-spotlight" class="bento-tile profile-spotlight-tile" aria-labelledby="profile-heading">
+          <div>
+            <div class="spotlight-badge-row">
+              <span class="spotlight-pill">
+                <span class="spotlight-dot"></span>
+                <span>Profile Photo</span>
+              </span>
+              <label for="profilePicker" class="picker-chip">
+                <span>+ Choose Photo</span>
+                <input id="profilePicker" type="file" accept="image/*" class="sr-file-input" />
+              </label>
+            </div>
+            <h2 id="profile-heading" class="tile-heading" style="font-size: 1.16rem; margin-bottom: 10px;">
+              Photo <span class="eyebrow-ar ar-touch">&bull; صورتي</span>
+            </h2>
+          </div>
+
+          <div
+            id="profileWell"
+            class="media-well profile-well zoomable"
+            role="button"
+            tabindex="0"
+            aria-label="Personal profile photo slot"
+          >
+            <img id="profileImg" alt="Youssef Ahmed Mohamed personal photo" hidden />
+            <div id="profileEmpty" class="empty-slot" data-trigger-picker="profilePicker">
+              <div class="monogram-ring">YA</div>
+              <p class="empty-title">Tap to Choose Your Photo</p>
+              <p class="empty-sub">Select from gallery or files. Automatically optimized and saved in your browser.</p>
+            </div>
+          </div>
+          <span class="caption-line">Auto-compressed &amp; saved in browser &bull; Click image to zoom</span>
+        </section>
+
+        <!-- 3. Interactive Hogwarts Broomstick Chase: Dumbledore & Snape Spell Duel -->
+        <section id="snitch-game" class="bento-tile snitch-game-tile" aria-labelledby="snitch-heading">
+          <div class="spotlight-badge-row" style="margin-bottom: 0;">
+            <span class="spotlight-pill" style="color: var(--accent-gold-light); background: rgba(251, 191, 36, 0.16); border-color: rgba(253, 224, 71, 0.36);">
+              <span class="spotlight-dot" style="background: var(--accent-gold);"></span>
+              <span>Hogwarts Broomstick Chase</span>
+            </span>
+            <span class="eyebrow-ar ar-touch">تفادى تعاويذ دمبلدور وسنيب</span>
+          </div>
+
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+            <h2 id="snitch-heading" class="tile-heading" style="font-size: 1.06rem;">
+              Dumbledore &amp; Snape Spell Duel
+            </h2>
+            <span class="sub-text" style="font-size: 0.72rem;">Move/Drag &bull; Tap = Protego!</span>
+          </div>
+
+          <div class="snitch-hud" aria-label="Game scoreboard">
+            <div class="snitch-stat-box">
+              <span class="snitch-stat-label">Score</span>
+              <span id="snitchScore" class="snitch-stat-val">0</span>
+            </div>
+            <div class="snitch-stat-box">
+              <span class="snitch-stat-label">Shields / HP</span>
+              <span id="snitchCombo" class="snitch-stat-val combo-hot">&#9889;&#9889;&#9889;</span>
+            </div>
+            <div class="snitch-stat-box">
+              <span class="snitch-stat-label">Best Record</span>
+              <span id="snitchTimerBest" class="snitch-stat-val">0</span>
+            </div>
+          </div>
+
+          <div id="snitchArena" class="snitch-arena-wrap">
+            <canvas id="snitchCanvas" class="snitch-canvas" aria-label="Harry Potter Broomstick Chase game canvas"></canvas>
+            <div id="snitchOverlay" class="snitch-overlay">
+              <h3 id="snitchOverlayTitle" class="snitch-overlay-title">Broomstick Chase &bull; Spell Duel</h3>
+              <p id="snitchOverlaySub" class="snitch-overlay-sub">
+                Fly Harry on his Firebolt! Dodge Dumbledore's golden arcane beams &amp; Snape's emerald curses. Tap or press Space for Protego shield!
+              </p>
+              <button type="button" id="snitchStartBtn" class="snitch-play-btn">
+                <span>&#9889; Fly Firebolt</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 4. Technical Skills Bento Card with Explicit Inline Widths -->
+      <section id="skills" class="bento-tile span-12" aria-labelledby="skills-heading">
+        <div class="tile-header">
+          <div>
+            <div class="eyebrow">
+              <span>Technical Proficiency</span>
+              <span class="eyebrow-ar ar-touch">المهارات</span>
+            </div>
+            <h2 id="skills-heading" class="tile-heading">Skills &amp; Progress</h2>
+          </div>
+          <span class="sub-text">First-principles study &amp; hands-on practice</span>
+        </div>
+
+        <div class="skills-matrix">
+          <div class="skill-node span-full">
+            <div class="skill-row">
+              <span class="skill-name">C++</span>
+              <span class="skill-pct">90%</span>
+            </div>
+            <div class="skill-note">Core syntax, control flow, loops, functions, arrays, and clean structured logic</div>
+            <div class="meter-rail" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100" aria-label="C++ 90%">
+              <div class="meter-bar" style="width: 90%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-node">
+            <div class="skill-row">
+              <span class="skill-name">Computer Hardware Basics</span>
+              <span class="skill-pct">85%</span>
+            </div>
+            <div class="skill-note">System components, memory, storage, power delivery, and hardware fundamentals</div>
+            <div class="meter-rail" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Computer Hardware Basics 85%">
+              <div class="meter-bar" style="width: 85%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-node">
+            <div class="skill-row">
+              <span class="skill-name">Digital Logic</span>
+              <span class="skill-pct">75%</span>
+            </div>
+            <div class="skill-note">Number systems, logic gates, Boolean algebra, and digital circuit behavior</div>
+            <div class="meter-rail" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100" aria-label="Digital Logic 75%">
+              <div class="meter-bar gold-grad" style="width: 75%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-node">
+            <div class="skill-row">
+              <span class="skill-name">Problem Solving</span>
+              <span class="skill-pct">60%</span>
+            </div>
+            <div class="skill-note">Breaking problems down into smaller steps and testing logical edge cases</div>
+            <div class="meter-rail" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Problem Solving 60%">
+              <div class="meter-bar" style="width: 60%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-node">
+            <div class="skill-row">
+              <span class="skill-name">Web Fundamentals</span>
+              <span class="skill-pct">55%</span>
+            </div>
+            <div class="skill-note">Semantic structure, responsive grid layouts, and lightweight interactive scripts</div>
+            <div class="meter-rail" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100" aria-label="Web Fundamentals 55%">
+              <div class="meter-bar gold-grad" style="width: 55%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="approach-callout">
+          <strong>First-principles approach:</strong> Understand the underlying rule first, trace how values change step by step, and keep the code straightforward <span class="ar-touch">— أفهم الأساس الأول وبعدين أطبّق ببساطة</span>.
+        </div>
+      </section>
+
+      <!-- 5A. Personal Interests — Harry Potter Movies, Books Read, and J.K. Rowling -->
+      <section id="interests" class="bento-tile span-12" aria-labelledby="interests-heading">
+        <div class="tile-header">
+          <div>
+            <div class="eyebrow gold">
+              <span>Personal Interests &bull; Movies &amp; Books</span>
+              <span class="eyebrow-ar ar-touch">الحاجات اللي بحبها</span>
+            </div>
+            <h2 id="interests-heading" class="tile-heading">Harry Potter Movies, Books &amp; J.K. Rowling</h2>
+            <p class="lead-text" style="margin-top: 6px; margin-bottom: 0;">
+              I love the Harry Potter movies and wizarding world vibe, enjoy the Harry Potter books I've read, and appreciate J.K. Rowling's storytelling <span class="ar-touch">— بحب الأفلام والكتب اللي قرأتها للكاتبة</span>.
+            </p>
+          </div>
+          <span class="sub-text">Tap "+ Choose Photo" on any card to upload &amp; save</span>
+        </div>
+
+        <div class="interests-trio">
+          <!-- Card 1: Harry Potter Movies -->
+          <article class="interest-card">
+            <div class="interest-head">
+              <span class="interest-kicker">Harry Potter Movies</span>
+              <label for="moviesPicker" class="picker-chip">
+                <span>+ Choose Photo</span>
+                <input id="moviesPicker" type="file" accept="image/*" class="sr-file-input" />
+              </label>
+            </div>
+
+            <div
+              class="media-well interest-well zoomable"
+              role="button"
+              tabindex="0"
+              aria-label="Harry Potter Movies photo slot"
+              data-zoom-img="moviesImg"
+              data-zoom-title="Harry Potter Movies &amp; Wizarding World"
+              data-zoom-sub="Movie Series"
+            >
+              <img id="moviesImg" alt="Harry Potter movies" hidden />
+              <div id="moviesEmpty" class="empty-slot" data-trigger-picker="moviesPicker">
+                <span class="asset-badge">Movies</span>
+                <p class="empty-title">Harry Potter Movies</p>
+                <p class="empty-sub">Tap here or "+ Choose Photo" to upload.</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="card-heading">Harry Potter Movies</h3>
+              <p class="sub-text">
+                Love rewatching the Harry Potter movies and the wizarding world tone <span class="ar-touch">— أفلام هاري بوتر وأجواء السلسلة</span>.
+              </p>
+              <span class="caption-line">Saved automatically in browser &bull; Click image to zoom</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Harry Potter Books Read -->
+          <article class="interest-card">
+            <div class="interest-head">
+              <span class="interest-kicker teal">Books Read &amp; Loved</span>
+              <label for="booksPicker" class="picker-chip">
+                <span>+ Choose Photo</span>
+                <input id="booksPicker" type="file" accept="image/*" class="sr-file-input" />
+              </label>
+            </div>
+
+            <div
+              class="media-well interest-well zoomable"
+              role="button"
+              tabindex="0"
+              aria-label="Harry Potter Books photo slot"
+              data-zoom-img="booksImg"
+              data-zoom-title="Harry Potter Book Series — Books Read &amp; Loved"
+              data-zoom-sub="Harry Potter Books"
+            >
+              <img id="booksImg" alt="Harry Potter books collection" hidden />
+              <div id="booksEmpty" class="empty-slot" data-trigger-picker="booksPicker">
+                <span class="asset-badge">Books</span>
+                <p class="empty-title">Harry Potter Books</p>
+                <p class="empty-sub">Tap here or "+ Choose Photo" to upload.</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="card-heading">Harry Potter Book Series</h3>
+              <p class="sub-text">
+                Reading the Harry Potter books I've read and getting lost in the story <span class="ar-touch">— الكتب اللي قرأتها وبحبها</span>.
+              </p>
+              <span class="caption-line">Saved automatically in browser &bull; Click image to zoom</span>
+            </div>
+          </article>
+
+          <!-- Card 3: J.K. Rowling -->
+          <article class="interest-card">
+            <div class="interest-head">
+              <span class="interest-kicker violet">Author: J.K. Rowling</span>
+              <label for="authorPicker" class="picker-chip">
+                <span>+ Choose Photo</span>
+                <input id="authorPicker" type="file" accept="image/*" class="sr-file-input" />
+              </label>
+            </div>
+
+            <div
+              class="media-well interest-well zoomable"
+              role="button"
+              tabindex="0"
+              aria-label="Author J.K. Rowling photo slot"
+              data-zoom-img="authorImg"
+              data-zoom-title="J.K. Rowling — Author of Harry Potter"
+              data-zoom-sub="Author"
+            >
+              <img id="authorImg" alt="J.K. Rowling" hidden />
+              <div id="authorEmpty" class="empty-slot" data-trigger-picker="authorPicker">
+                <span class="asset-badge">Author</span>
+                <p class="empty-title">J.K. Rowling</p>
+                <p class="empty-sub">Tap here or "+ Choose Photo" to upload.</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="card-heading">J.K. Rowling</h3>
+              <p class="sub-text">
+                The author behind the Harry Potter books I enjoy reading <span class="ar-touch">— الكاتبة</span>.
+              </p>
+              <span class="caption-line">Saved automatically in browser &bull; Click image to zoom</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5B. Cisco Certificate Bento Card -->
+      <section id="certificate" class="bento-tile span-12" aria-labelledby="cert-heading">
+        <div class="tile-header">
+          <div>
+            <div class="eyebrow">
+              <span>Certification</span>
+              <span class="eyebrow-ar ar-touch">شهادة سيسكو</span>
+            </div>
+            <h2 id="cert-heading" class="tile-heading">Cisco — Computer Hardware Basics</h2>
+          </div>
+          <div class="btn-group">
+            <label for="certPicker" class="picker-chip">
+              <span>+ Choose Photo</span>
+              <input id="certPicker" type="file" accept="image/*" class="sr-file-input" />
+            </label>
+            <button type="button" id="certZoomTrigger" class="ghost-btn" style="min-height: 36px; padding: 6px 14px; font-size: 0.78rem;">
+              Zoom Full Size
+            </button>
+          </div>
+        </div>
+
+        <div class="cert-split">
+          <div
+            id="certWell"
+            class="media-well cert-well zoomable"
+            role="button"
+            tabindex="0"
+            aria-label="Cisco Computer Hardware Basics certificate slot"
+            data-zoom-img="certImg"
+            data-zoom-title="Cisco Certificate — Computer Hardware Basics"
+            data-zoom-sub="Full Certificate Preview"
+          >
+            <img id="certImg" alt="Cisco Computer Hardware Basics certificate" hidden />
+            <div id="certEmpty" class="empty-slot" data-trigger-picker="certPicker">
+              <span class="asset-badge">Certificate</span>
+              <p class="empty-title">Cisco — Computer Hardware Basics</p>
+              <p class="empty-sub">Tap here or "+ Choose Photo" to upload your certificate.</p>
+            </div>
+          </div>
+
+          <div class="cert-info-panel">
+            <div>
+              <div class="eyebrow violet" style="margin-bottom: 4px;">Credential Summary</div>
+              <h3 class="card-heading" style="font-size: 1.08rem;">Computer Hardware Basics</h3>
+              <p class="sub-text">Cisco &bull; Youssef Ahmed Mohamed</p>
+            </div>
+            <p class="lead-text" style="font-size: 0.89rem; margin-bottom: 0;">
+              Covers core computer hardware components, power supplies, memory, storage, diagnostic steps, and safe handling.
+            </p>
+            <span class="caption-line">Saved automatically in browser &bull; Uncropped full view</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Direct Contact Bento Cards -->
+      <section id="contact" class="bento-tile span-12" aria-labelledby="contact-heading">
+        <div class="tile-header" style="margin-bottom: 14px; padding-bottom: 12px;">
+          <div>
+            <div class="eyebrow">
+              <span>Direct Contact</span>
+              <span class="eyebrow-ar ar-touch">تواصل معايا</span>
+            </div>
+            <h2 id="contact-heading" class="tile-heading">Get in Touch</h2>
+          </div>
+          <span class="sub-text">WhatsApp &amp; Instagram</span>
+        </div>
+
+        <div class="contact-pair">
+          <a
+            href="https://wa.me/201044889540"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-tile"
+            aria-label="Chat on WhatsApp +20 104 488 9540"
+          >
+            <div>
+              <div class="contact-channel">WhatsApp</div>
+              <div class="contact-value">+20 104 488 9540</div>
+            </div>
+            <span class="contact-cta">Message &rarr;</span>
+          </a>
+
+          <a
+            href="https://instagram.com/vu__900"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-tile"
+            aria-label="Open Instagram @vu__900"
+          >
+            <div>
+              <div class="contact-channel ig">Instagram</div>
+              <div class="contact-value">@vu__900</div>
+            </div>
+            <span class="contact-cta">Open &rarr;</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <span>Youssef Ahmed Mohamed &bull; <span class="ar-touch">يوسف أحمد محمد</span></span>
+      <span>C++ &bull; Hardware Basics &bull; Digital Logic</span>
+    </footer>
+  </div>
+
+  <!-- Full-Resolution Lightbox Modal -->
+  <div id="lightboxOverlay" class="lightbox-overlay" role="dialog" aria-modal="true" aria-labelledby="lightboxHeading">
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div>
+          <h3 id="lightboxHeading" class="lightbox-title">Full Preview</h3>
+          <p id="lightboxSub" class="lightbox-sub">Youssef Ahmed Mohamed</p>
+        </div>
+        <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Close full preview">Close &times;</button>
+      </div>
+      <div class="lightbox-viewport">
+        <img id="lightboxImg" src="" alt="Full resolution preview" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Status Banner -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+       * 1. Toast Status Banner
+       * ========================================================================= */
+      var toastEl = document.getElementById("toastBanner");
+      var toastTimer = null;
+
+      function notify(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 3200);
+      }
+
+      /* =========================================================================
+       * 2. Canvas Image Compression & Guaranteed localStorage Persistence
+       *    Resizes large smartphone photos before saving so QuotaExceededError
+       *    never prevents saving across browser reloads.
+       * ========================================================================= */
+      var activeObjectUrls = {};
+
+      function readPersistedImage(storageKey) {
+        try {
+          return window.localStorage.getItem(storageKey) || "";
+        } catch (err) {
+          return "";
+        }
+      }
+
+      function writePersistedImage(storageKey, dataUrl) {
+        try {
+          window.localStorage.setItem(storageKey, dataUrl);
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function compressImageFile(file, maxDimension, quality, callback) {
+        var reader = new FileReader();
+        reader.onerror = function () {
+          callback(null);
+        };
+        reader.onload = function (ev) {
+          var rawDataUrl = ev.target && ev.target.result ? String(ev.target.result) : "";
+          if (!rawDataUrl) {
+            callback(null);
+            return;
+          }
+
+          var tempImg = new Image();
+          tempImg.onerror = function () {
+            callback(rawDataUrl);
+          };
+          tempImg.onload = function () {
+            try {
+              var w = tempImg.naturalWidth || tempImg.width || 800;
+              var h = tempImg.naturalHeight || tempImg.height || 800;
+              var scale = 1;
+              if (w > maxDimension || h > maxDimension) {
+                scale = maxDimension / Math.max(w, h);
+              }
+              var targetW = Math.max(1, Math.round(w * scale));
+              var targetH = Math.max(1, Math.round(h * scale));
+
+              var canvas = document.createElement("canvas");
+              canvas.width = targetW;
+              canvas.height = targetH;
+              var ctx = canvas.getContext("2d");
+              if (!ctx) {
+                callback(rawDataUrl);
+                return;
+              }
+              ctx.fillStyle = "#0b1020";
+              ctx.fillRect(0, 0, targetW, targetH);
+              ctx.drawImage(tempImg, 0, 0, targetW, targetH);
+
+              var compressed = canvas.toDataURL("image/jpeg", quality);
+              callback(compressed || rawDataUrl);
+            } catch (e) {
+              callback(rawDataUrl);
+            }
+          };
+          tempImg.src = rawDataUrl;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function bindMediaSlot(config) {
+        var img = document.getElementById(config.imgId);
+        var empty = document.getElementById(config.emptyId);
+        var picker = document.getElementById(config.pickerId);
+        var storageKey = "youssef_bento_v3_" + config.imgId;
+        var maxDim = config.maxDimension || 1100;
+        var quality = config.quality || 0.80;
+
+        if (!img || !empty) return;
+
+        function showImage(src) {
+          img.src = src;
+          img.hidden = false;
+          empty.hidden = true;
+        }
+
+        function showEmpty() {
+          img.hidden = true;
+          empty.hidden = false;
+        }
+
+        // Restore previously saved photo from localStorage on page load
+        var saved = readPersistedImage(storageKey);
+        if (saved && saved.indexOf("data:image") === 0) {
+          showImage(saved);
+        } else {
+          showEmpty();
+        }
+
+        // Clicking the empty slot also opens the file picker directly
+        empty.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          if (picker) {
+            picker.click();
+          }
+        });
+
+        if (picker) {
+          picker.addEventListener("change", function (event) {
+            var file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            if (activeObjectUrls[config.imgId]) {
+              URL.revokeObjectURL(activeObjectUrls[config.imgId]);
+            }
+            var instantUrl = URL.createObjectURL(file);
+            activeObjectUrls[config.imgId] = instantUrl;
+            showImage(instantUrl);
+
+            compressImageFile(file, maxDim, quality, function (compressedDataUrl) {
+              if (!compressedDataUrl) {
+                notify("Loaded " + config.label + " for this session.");
+                return;
+              }
+              var savedOk = writePersistedImage(storageKey, compressedDataUrl);
+              if (!savedOk) {
+                // Retry at smaller dimension/quality if storage is tight
+                compressImageFile(file, 760, 0.68, function (smallerDataUrl) {
+                  if (smallerDataUrl && writePersistedImage(storageKey, smallerDataUrl)) {
+                    showImage(smallerDataUrl);
+                    notify("Saved " + config.label + " in browser storage!");
+                  } else {
+                    notify("Displayed " + config.label + " (browser storage full).");
+                  }
+                });
+              } else {
+                showImage(compressedDataUrl);
+                notify("Saved " + config.label + " in browser storage!");
+              }
+            });
+          });
+        }
+      }
+
+      bindMediaSlot({
+        imgId: "profileImg",
+        emptyId: "profileEmpty",
+        pickerId: "profilePicker",
+        label: "Profile Photo",
+        maxDimension: 1050,
+        quality: 0.82
+      });
+      bindMediaSlot({
+        imgId: "moviesImg",
+        emptyId: "moviesEmpty",
+        pickerId: "moviesPicker",
+        label: "Harry Potter Movies",
+        maxDimension: 950,
+        quality: 0.78
+      });
+      bindMediaSlot({
+        imgId: "booksImg",
+        emptyId: "booksEmpty",
+        pickerId: "booksPicker",
+        label: "Harry Potter Books",
+        maxDimension: 950,
+        quality: 0.78
+      });
+      bindMediaSlot({
+        imgId: "authorImg",
+        emptyId: "authorEmpty",
+        pickerId: "authorPicker",
+        label: "J.K. Rowling",
+        maxDimension: 950,
+        quality: 0.78
+      });
+      bindMediaSlot({
+        imgId: "certImg",
+        emptyId: "certEmpty",
+        pickerId: "certPicker",
+        label: "Cisco Certificate",
+        maxDimension: 1200,
+        quality: 0.84
+      });
+
+      /* =========================================================================
+       * 3. Full-Resolution Zoom Lightbox Modal
+       * ========================================================================= */
+      var overlay = document.getElementById("lightboxOverlay");
+      var lightboxImg = document.getElementById("lightboxImg");
+      var lightboxHeading = document.getElementById("lightboxHeading");
+      var lightboxSub = document.getElementById("lightboxSub");
+      var lightboxClose = document.getElementById("lightboxClose");
+      var lastFocus = null;
+
+      function openLightbox(sourceImg, title, subtitle) {
+        if (!overlay || !lightboxImg || !sourceImg || sourceImg.hidden || !sourceImg.src) {
+          notify("Upload a photo first using \"+ Choose Photo\".");
+          return;
+        }
+        lastFocus = document.activeElement;
+        lightboxImg.src = sourceImg.src;
+        lightboxImg.alt = sourceImg.alt || title;
+        lightboxHeading.textContent = title || "Full Preview";
+        lightboxSub.textContent = subtitle || "Youssef Ahmed Mohamed";
+        overlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        if (lightboxClose) lightboxClose.focus();
+      }
+
+      function closeLightbox() {
+        if (!overlay) return;
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+        if (lastFocus && typeof lastFocus.focus === "function") {
+          lastFocus.focus();
+        }
+      }
+
+      var profileWell = document.getElementById("profileWell");
+      if (profileWell) {
+        var triggerProfileZoom = function () {
+          openLightbox(
+            document.getElementById("profileImg"),
+            "Youssef Ahmed Mohamed — Photo",
+            "Personal Profile Photo"
+          );
+        };
+        profileWell.addEventListener("click", triggerProfileZoom);
+        profileWell.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            triggerProfileZoom();
+          }
+        });
+      }
+
+      var certZoomBtn = document.getElementById("certZoomTrigger");
+      var triggerCertZoom = function () {
+        openLightbox(
+          document.getElementById("certImg"),
+          "Cisco Certificate — Computer Hardware Basics",
+          "Full Certificate Preview"
+        );
+      };
+      if (certZoomBtn) {
+        certZoomBtn.addEventListener("click", triggerCertZoom);
+      }
+
+      var zoomTargets = document.querySelectorAll("[data-zoom-img]");
+      for (var z = 0; z < zoomTargets.length; z++) {
+        (function (el) {
+          var handler = function () {
+            var targetId = el.getAttribute("data-zoom-img");
+            var title = el.getAttribute("data-zoom-title");
+            var sub = el.getAttribute("data-zoom-sub");
+            openLightbox(document.getElementById(targetId), title, sub);
+          };
+          el.addEventListener("click", handler);
+          el.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              handler();
+            }
+          });
+        })(zoomTargets[z]);
+      }
+
+      if (lightboxClose) {
+        lightboxClose.addEventListener("click", closeLightbox);
+      }
+      if (overlay) {
+        overlay.addEventListener("click", function (ev) {
+          if (ev.target === overlay) closeLightbox();
+        });
+      }
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape" && overlay && overlay.classList.contains("open")) {
+          closeLightbox();
+        }
+      });
+
+      /* =========================================================================
+       * 4. Hogwarts Broomstick Chase: Dumbledore & Snape Spell Duel Mini-Game
+       * ========================================================================= */
+      var arenaEl = document.getElementById("snitchArena");
+      var canvasEl = document.getElementById("snitchCanvas");
+      var overlayEl = document.getElementById("snitchOverlay");
+      var overlayTitleEl = document.getElementById("snitchOverlayTitle");
+      var overlaySubEl = document.getElementById("snitchOverlaySub");
+      var startBtnEl = document.getElementById("snitchStartBtn");
+      var scoreEl = document.getElementById("snitchScore");
+      var comboEl = document.getElementById("snitchCombo");
+      var timerBestEl = document.getElementById("snitchTimerBest");
+
+      if (arenaEl && canvasEl && canvasEl.getContext) {
+        var ctx = canvasEl.getContext("2d");
+        var bestKey = "youssef_broomstick_duel_best_v1";
+        var bestScore = 0;
+        try {
+          bestScore = parseInt(window.localStorage.getItem(bestKey) || "0", 10) || 0;
+        } catch (e) {
+          bestScore = 0;
+        }
+        if (timerBestEl) timerBestEl.textContent = String(bestScore);
+
+        var game = {
+          running: false,
+          width: 360,
+          height: 280,
+          score: 0,
+          hp: 3,
+          shieldTimer: 0,
+          shieldCooldown: 0,
+          invulnTimer: 0,
+          scoreAccum: 0,
+          lastFrame: 0,
+          time: 0,
+          keys: { up: false, down: false },
+          harry: { x: 260, y: 140, targetY: 140, tilt: 0 },
+          dumbledore: { x: 46, y: 74, dir: 1, cooldown: 1.15, charge: 0 },
+          snape: { x: 46, y: 204, dir: -1, cooldown: 1.75, charge: 0 },
+          beams: [],
+          snitches: [],
+          snitchSpawnTimer: 3.2,
+          particles: [],
+          popups: [],
+          stars: [],
+          castleTowers: []
+        };
+
+        function resizeArena() {
+          var rect = arenaEl.getBoundingClientRect();
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          game.width = Math.max(260, Math.round(rect.width));
+          game.height = Math.max(220, Math.round(rect.height));
+          canvasEl.width = Math.round(game.width * dpr);
+          canvasEl.height = Math.round(game.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          game.harry.x = Math.round(game.width * 0.74);
+          game.dumbledore.x = Math.max(38, Math.round(game.width * 0.13));
+          game.snape.x = Math.max(38, Math.round(game.width * 0.13));
+
+          if (game.stars.length === 0) {
+            for (var s = 0; s < 40; s++) {
+              game.stars.push({
+                x: Math.random() * game.width,
+                y: Math.random() * (game.height * 0.80),
+                r: 0.6 + Math.random() * 1.4,
+                speed: 18 + Math.random() * 34,
+                phase: Math.random() * Math.PI * 2
+              });
+            }
+          }
+          if (game.castleTowers.length === 0) {
+            var xCursor = 0;
+            while (xCursor < 720) {
+              var tw = 24 + Math.random() * 26;
+              var th = 28 + Math.random() * 44;
+              game.castleTowers.push({ x: xCursor, w: tw, h: th, spire: Math.random() > 0.42 });
+              xCursor += tw + 6;
+            }
+          }
+        }
+
+        function spawnSparks(x, y, color, count) {
+          for (var i = 0; i < count; i++) {
+            var ang = Math.random() * Math.PI * 2;
+            var spd = 25 + Math.random() * 115;
+            game.particles.push({
+              x: x,
+              y: y,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              life: 0.35 + Math.random() * 0.35,
+              maxLife: 0.7,
+              r: 1.5 + Math.random() * 2.4,
+              color: color
+            });
+          }
+        }
+
+        function addPopup(x, y, text, color) {
+          game.popups.push({
+            x: x,
+            y: y,
+            text: text,
+            color: color || "#fde68a",
+            life: 0.9
+          });
+        }
+
+        function updateHud() {
+          if (scoreEl) scoreEl.textContent = String(game.score);
+          if (comboEl) {
+            var hearts = "";
+            for (var h = 0; h < Math.max(0, game.hp); h++) {
+              hearts += "\u26A1";
+            }
+            comboEl.textContent = hearts || "0";
+          }
+          if (timerBestEl) timerBestEl.textContent = String(bestScore);
+        }
+
+        function castProtego() {
+          if (!game.running) return;
+          if (game.shieldCooldown <= 0 && game.shieldTimer <= 0) {
+            game.shieldTimer = 0.85;
+            game.shieldCooldown = 2.6;
+            spawnSparks(game.harry.x, game.harry.y, "#7dd3fc", 16);
+            addPopup(game.harry.x, game.harry.y - 26, "PROTEGO!", "#7dd3fc");
+          }
+        }
+
+        function fireWizardBeam(wizard, casterType) {
+          var isDumbledore = casterType === "dumbledore";
+          var wandX = wizard.x + 22;
+          var wandY = wizard.y - 6;
+          var dx = game.harry.x - wandX;
+          var dy = (game.harry.y + (Math.random() - 0.5) * 34) - wandY;
+          var dist = Math.hypot(dx, dy) || 1;
+          var speed = (isDumbledore ? 205 : 235) + Math.min(120, game.score * 0.55);
+
+          game.beams.push({
+            x: wandX,
+            y: wandY,
+            vx: (dx / dist) * speed,
+            vy: (dy / dist) * speed,
+            caster: casterType,
+            coreColor: isDumbledore ? "#fef08a" : "#a7f3d0",
+            glowColor: isDumbledore ? "#f59e0b" : "#10b981",
+            length: isDumbledore ? 38 : 34
+          });
+
+          spawnSparks(wandX, wandY, isDumbledore ? "#fbbf24" : "#34d399", 10);
+        }
+
+        function startGame() {
+          resizeArena();
+          game.running = true;
+          game.score = 0;
+          game.hp = 3;
+          game.shieldTimer = 0;
+          game.shieldCooldown = 0;
+          game.invulnTimer = 0;
+          game.scoreAccum = 0;
+          game.time = 0;
+          game.beams = [];
+          game.snitches = [];
+          game.snitchSpawnTimer = 2.8;
+          game.particles = [];
+          game.popups = [];
+          game.harry.y = game.height * 0.5;
+          game.harry.targetY = game.harry.y;
+          game.dumbledore.y = game.height * 0.28;
+          game.dumbledore.cooldown = 1.0;
+          game.snape.y = game.height * 0.72;
+          game.snape.cooldown = 1.65;
+          if (overlayEl) overlayEl.hidden = true;
+          updateHud();
+          game.lastFrame = performance.now();
+          requestAnimationFrame(loop);
+        }
+
+        function finishGame() {
+          game.running = false;
+          if (game.score > bestScore) {
+            bestScore = game.score;
+            try {
+              window.localStorage.setItem(bestKey, String(bestScore));
+            } catch (e) {}
+          }
+          updateHud();
+          if (overlayTitleEl) overlayTitleEl.textContent = "Spell Hit! Score: " + game.score;
+          if (overlaySubEl) {
+            overlaySubEl.textContent =
+              "Dumbledore & Snape caught up! Best Record: " + bestScore + " pts. Fly again?";
+          }
+          if (startBtnEl) startBtnEl.innerHTML = "<span>&#9889; Fly Again</span>";
+          if (overlayEl) overlayEl.hidden = false;
+        }
+
+        function drawHarryOnBroom(h, time) {
+          ctx.save();
+          ctx.translate(h.x, h.y);
+          ctx.rotate(h.tilt);
+
+          // Golden Firebolt tailwind streaks
+          var tailGrad = ctx.createLinearGradient(-56, 0, -14, 0);
+          tailGrad.addColorStop(0, "rgba(251, 191, 36, 0)");
+          tailGrad.addColorStop(1, "rgba(251, 191, 36, 0.45)");
+          ctx.strokeStyle = tailGrad;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-54, 4 + Math.sin(time * 18) * 2);
+          ctx.lineTo(-16, 4);
+          ctx.stroke();
+
+          // Firebolt broomstick shaft
+          ctx.strokeStyle = "#92400e";
+          ctx.lineWidth = 3.6;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(-26, 6);
+          ctx.lineTo(28, 3);
+          ctx.stroke();
+
+          // Broom tail bristles
+          ctx.fillStyle = "#d97706";
+          ctx.beginPath();
+          ctx.moveTo(-24, 6);
+          ctx.lineTo(-42, 0);
+          ctx.lineTo(-39, 6);
+          ctx.lineTo(-43, 12);
+          ctx.closePath();
+          ctx.fill();
+
+          // Billowing Gryffindor red & gold scarf
+          var wave = Math.sin(time * 14) * 4;
+          ctx.strokeStyle = "#dc2626";
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(2, -5);
+          ctx.quadraticCurveTo(-14, -10 + wave, -28, -4 - wave);
+          ctx.stroke();
+
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(2, -5);
+          ctx.quadraticCurveTo(-14, -10 + wave, -28, -4 - wave);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Hogwarts dark robe torso
+          ctx.fillStyle = "#1e293b";
+          ctx.beginPath();
+          ctx.ellipse(4, -2, 10, 7, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Head & dark hair
+          ctx.fillStyle = "#fed7aa";
+          ctx.beginPath();
+          ctx.arc(10, -11, 6.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(9, -13, 6.5, Math.PI * 0.9, Math.PI * 2.15);
+          ctx.fill();
+
+          // Round glasses
+          ctx.strokeStyle = "#fbbf24";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(12.5, -11, 2.1, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Protego shield bubble if active
+          if (game.shieldTimer > 0) {
+            ctx.strokeStyle = "rgba(125, 211, 252, 0.90)";
+            ctx.fillStyle = "rgba(56, 189, 248, 0.16)";
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(2, -2, 32, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          ctx.restore();
+        }
+
+        function drawPursuingWizard(w, type, time) {
+          var isDumbledore = type === "dumbledore";
+          var hoverY = w.y + Math.sin(time * 5 + (isDumbledore ? 0 : 2.1)) * 3;
+          ctx.save();
+          ctx.translate(w.x, hoverY);
+
+          // Trailing cloak/broom silhouette
+          ctx.strokeStyle = isDumbledore ? "#7c3aed" : "#064e3b";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-24, 8);
+          ctx.lineTo(16, 6);
+          ctx.stroke();
+
+          // Robe body
+          ctx.fillStyle = isDumbledore ? "#4c1d95" : "#090d16";
+          ctx.beginPath();
+          ctx.moveTo(-12, 10);
+          ctx.lineTo(0, -10);
+          ctx.lineTo(12, 10);
+          ctx.closePath();
+          ctx.fill();
+
+          if (isDumbledore) {
+            // Long silver beard
+            ctx.fillStyle = "#e2e8f0";
+            ctx.beginPath();
+            ctx.moveTo(1, -9);
+            ctx.lineTo(9, -6);
+            ctx.lineTo(4, 9);
+            ctx.lineTo(-2, 6);
+            ctx.closePath();
+            ctx.fill();
+
+            // Head & purple wizard hat
+            ctx.fillStyle = "#fde68a";
+            ctx.beginPath();
+            ctx.arc(3, -12, 5.2, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#6d28d9";
+            ctx.beginPath();
+            ctx.moveTo(-5, -15);
+            ctx.lineTo(11, -15);
+            ctx.lineTo(1, -28);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            // Severus Snape dark hair & pale face
+            ctx.fillStyle = "#f1f5f9";
+            ctx.beginPath();
+            ctx.arc(3, -12, 5.0, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#020617";
+            ctx.beginPath();
+            ctx.arc(2, -13, 5.6, Math.PI * 0.75, Math.PI * 2.15);
+            ctx.fill();
+            ctx.fillRect(-3, -13, 4, 9);
+          }
+
+          // Extended wand & glowing charging tip
+          ctx.strokeStyle = isDumbledore ? "#fde68a" : "#cbd5e1";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(8, -3);
+          ctx.lineTo(22, -6);
+          ctx.stroke();
+
+          var tipColor = isDumbledore ? "#fbbf24" : "#10b981";
+          var tipRadius = 3 + w.charge * 5;
+          var glow = ctx.createRadialGradient(22, -6, 0.5, 22, -6, tipRadius * 2.6);
+          glow.addColorStop(0, "#ffffff");
+          glow.addColorStop(0.45, tipColor);
+          glow.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(22, -6, tipRadius * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        function drawScene() {
+          var w = game.width;
+          var h = game.height;
+          ctx.clearRect(0, 0, w, h);
+
+          // Twinkling night sky stars
+          for (var i = 0; i < game.stars.length; i++) {
+            var st = game.stars[i];
+            var alpha = 0.25 + 0.55 * Math.abs(Math.sin(game.time * 2.2 + st.phase));
+            ctx.fillStyle = "rgba(226, 238, 255," + alpha.toFixed(2) + ")";
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Distant glowing moon
+          ctx.fillStyle = "rgba(253, 224, 71, 0.14)";
+          ctx.beginPath();
+          ctx.arc(w - 52, 42, 22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(254, 249, 195, 0.72)";
+          ctx.beginPath();
+          ctx.arc(w - 52, 42, 12, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Scrolling Hogwarts silhouette skyline
+          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+          var scrollOffset = (game.time * 36) % 360;
+          for (var t = 0; t < game.castleTowers.length; t++) {
+            var tw = game.castleTowers[t];
+            var drawX = tw.x - scrollOffset;
+            if (drawX + tw.w < 0) drawX += 720;
+            if (drawX < w + 40) {
+              ctx.fillRect(drawX, h - tw.h, tw.w, tw.h);
+              if (tw.spire) {
+                ctx.beginPath();
+                ctx.moveTo(drawX, h - tw.h);
+                ctx.lineTo(drawX + tw.w * 0.5, h - tw.h - 14);
+                ctx.lineTo(drawX + tw.w, h - tw.h);
+                ctx.closePath();
+                ctx.fill();
+              }
+            }
+          }
+
+          // Bonus Golden Snitches
+          for (var sn = 0; sn < game.snitches.length; sn++) {
+            var sObj = game.snitches[sn];
+            var wingFlap = Math.sin(game.time * 26 + sn) * 7;
+            ctx.save();
+            ctx.translate(sObj.x, sObj.y);
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(-4, -2);
+            ctx.quadraticCurveTo(-14, -10 + wingFlap, -20, -4 - wingFlap);
+            ctx.moveTo(4, -2);
+            ctx.quadraticCurveTo(14, -10 + wingFlap, 20, -4 - wingFlap);
+            ctx.stroke();
+
+            ctx.fillStyle = "#fbbf24";
+            ctx.beginPath();
+            ctx.arc(0, 0, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Incoming Spell Beams from Dumbledore & Snape
+          for (var b = 0; b < game.beams.length; b++) {
+            var bm = game.beams[b];
+            var spd = Math.hypot(bm.vx, bm.vy) || 1;
+            var ux = bm.vx / spd;
+            var uy = bm.vy / spd;
+            var tailX = bm.x - ux * bm.length;
+            var tailY = bm.y - uy * bm.length;
+
+            ctx.save();
+            ctx.lineCap = "round";
+            ctx.strokeStyle = bm.glowColor;
+            ctx.lineWidth = 8;
+            ctx.globalAlpha = 0.42;
+            ctx.beginPath();
+            ctx.moveTo(tailX, tailY);
+            ctx.lineTo(bm.x, bm.y);
+            ctx.stroke();
+
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = bm.coreColor;
+            ctx.lineWidth = 3.2;
+            ctx.beginPath();
+            ctx.moveTo(tailX, tailY);
+            ctx.lineTo(bm.x, bm.y);
+            ctx.stroke();
+
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(bm.x, bm.y, 3.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Draw Pursuers & Harry Potter
+          drawPursuingWizard(game.dumbledore, "dumbledore", game.time);
+          drawPursuingWizard(game.snape, "snape", game.time);
+
+          if (game.invulnTimer <= 0 || Math.floor(game.invulnTimer * 16) % 2 === 0) {
+            drawHarryOnBroom(game.harry, game.time);
+          }
+
+          // Spark Particles
+          for (var p = 0; p < game.particles.length; p++) {
+            var pt = game.particles[p];
+            ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+            ctx.fillStyle = pt.color;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          // Score Popups
+          ctx.font = "700 12px sans-serif";
+          ctx.textAlign = "center";
+          for (var pp = 0; pp < game.popups.length; pp++) {
+            var pop = game.popups[pp];
+            ctx.globalAlpha = Math.max(0, pop.life);
+            ctx.fillStyle = pop.color;
+            ctx.fillText(pop.text, pop.x, pop.y);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        function loop(now) {
+          if (!game.running) return;
+          var dt = Math.min(0.05, (now - game.lastFrame) / 1000);
+          game.lastFrame = now;
+          game.time += dt;
+
+          // Survival score ticker
+          game.scoreAccum += dt * 10;
+          if (game.scoreAccum >= 1) {
+            var addPts = Math.floor(game.scoreAccum);
+            game.score += addPts;
+            game.scoreAccum -= addPts;
+            updateHud();
+          }
+
+          if (game.shieldTimer > 0) game.shieldTimer = Math.max(0, game.shieldTimer - dt);
+          if (game.shieldCooldown > 0) game.shieldCooldown = Math.max(0, game.shieldCooldown - dt);
+          if (game.invulnTimer > 0) game.invulnTimer = Math.max(0, game.invulnTimer - dt);
+
+          // Move stars
+          for (var s = 0; s < game.stars.length; s++) {
+            game.stars[s].x -= game.stars[s].speed * dt;
+            if (game.stars[s].x < 0) game.stars[s].x = game.width;
+          }
+
+          // Keyboard vertical control
+          if (game.keys.up) game.harry.targetY -= 250 * dt;
+          if (game.keys.down) game.harry.targetY += 250 * dt;
+          game.harry.targetY = Math.max(28, Math.min(game.height - 28, game.harry.targetY));
+
+          var prevY = game.harry.y;
+          game.harry.y += (game.harry.targetY - game.harry.y) * Math.min(1, dt * 12);
+          game.harry.tilt = Math.max(-0.32, Math.min(0.32, (game.harry.y - prevY) * 0.04));
+
+          // Dumbledore & Snape patrol & cast spells
+          var topLimit = 36;
+          var midY = game.height * 0.5;
+          var botLimit = game.height - 36;
+
+          game.dumbledore.y += game.dumbledore.dir * (68 + Math.min(40, game.score * 0.2)) * dt;
+          if (game.dumbledore.y < topLimit) {
+            game.dumbledore.y = topLimit;
+            game.dumbledore.dir = 1;
+          } else if (game.dumbledore.y > midY - 14) {
+            game.dumbledore.y = midY - 14;
+            game.dumbledore.dir = -1;
+          }
+
+          game.snape.y += game.snape.dir * (76 + Math.min(45, game.score * 0.22)) * dt;
+          if (game.snape.y < midY + 14) {
+            game.snape.y = midY + 14;
+            game.snape.dir = 1;
+          } else if (game.snape.y > botLimit) {
+            game.snape.y = botLimit;
+            game.snape.dir = -1;
+          }
+
+          game.dumbledore.cooldown -= dt;
+          game.dumbledore.charge = Math.max(0, 1 - game.dumbledore.cooldown / 0.55);
+          if (game.dumbledore.cooldown <= 0) {
+            fireWizardBeam(game.dumbledore, "dumbledore");
+            game.dumbledore.cooldown = Math.max(0.85, 1.85 - game.score * 0.004);
+          }
+
+          game.snape.cooldown -= dt;
+          game.snape.charge = Math.max(0, 1 - game.snape.cooldown / 0.55);
+          if (game.snape.cooldown <= 0) {
+            fireWizardBeam(game.snape, "snape");
+            game.snape.cooldown = Math.max(0.95, 2.15 - game.score * 0.004);
+          }
+
+          // Update spell beams & check collisions
+          for (var b = game.beams.length - 1; b >= 0; b--) {
+            var bm = game.beams[b];
+            bm.x += bm.vx * dt;
+            bm.y += bm.vy * dt;
+
+            var hitDist = Math.hypot(bm.x - game.harry.x, bm.y - game.harry.y);
+            if (game.shieldTimer > 0 && hitDist < 34) {
+              spawnSparks(bm.x, bm.y, "#7dd3fc", 14);
+              addPopup(bm.x, bm.y - 12, "+15 DEFLECT!", "#7dd3fc");
+              game.score += 15;
+              updateHud();
+              game.beams.splice(b, 1);
+              continue;
+            }
+
+            if (hitDist < 17 && game.invulnTimer <= 0) {
+              spawnSparks(game.harry.x, game.harry.y, bm.glowColor, 20);
+              game.beams.splice(b, 1);
+              game.hp -= 1;
+              game.invulnTimer = 1.1;
+              updateHud();
+              if (game.hp <= 0) {
+                drawScene();
+                finishGame();
+                return;
+              }
+              continue;
+            }
+
+            if (bm.x > game.width + 50 || bm.x < -50 || bm.y < -50 || bm.y > game.height + 50) {
+              game.beams.splice(b, 1);
+            }
+          }
+
+          // Spawn & update bonus Golden Snitches
+          game.snitchSpawnTimer -= dt;
+          if (game.snitchSpawnTimer <= 0) {
+            game.snitchSpawnTimer = 4.2 + Math.random() * 2.5;
+            game.snitches.push({
+              x: game.width + 20,
+              y: 40 + Math.random() * (game.height - 80),
+              vx: -(115 + Math.random() * 45)
+            });
+          }
+
+          for (var sn = game.snitches.length - 1; sn >= 0; sn--) {
+            var sObj = game.snitches[sn];
+            sObj.x += sObj.vx * dt;
+            sObj.y += Math.sin(game.time * 7 + sn) * 55 * dt;
+
+            if (Math.hypot(sObj.x - game.harry.x, sObj.y - game.harry.y) < 24) {
+              game.score += 50;
+              spawnSparks(sObj.x, sObj.y, "#fde047", 18);
+              addPopup(sObj.x, sObj.y - 14, "+50 SNITCH!", "#fde047");
+              updateHud();
+              game.snitches.splice(sn, 1);
+              continue;
+            }
+            if (sObj.x < -30) {
+              game.snitches.splice(sn, 1);
+            }
+          }
+
+          // Update particles & popups
+          for (var p = game.particles.length - 1; p >= 0; p--) {
+            var pt = game.particles[p];
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            pt.life -= dt;
+            if (pt.life <= 0) game.particles.splice(p, 1);
+          }
+
+          for (var pp = game.popups.length - 1; pp >= 0; pp--) {
+            var pop = game.popups[pp];
+            pop.y -= 26 * dt;
+            pop.life -= dt;
+            if (pop.life <= 0) game.popups.splice(pp, 1);
+          }
+
+          drawScene();
+          requestAnimationFrame(loop);
+        }
+
+        function updateTargetFromPointer(clientY) {
+          var rect = canvasEl.getBoundingClientRect();
+          game.harry.targetY = clientY - rect.top;
+        }
+
+        canvasEl.addEventListener("mousemove", function (ev) {
+          if (game.running) updateTargetFromPointer(ev.clientY);
+        });
+        canvasEl.addEventListener("mousedown", function (ev) {
+          if (game.running) {
+            updateTargetFromPointer(ev.clientY);
+            castProtego();
+          }
+        });
+        canvasEl.addEventListener("touchstart", function (ev) {
+          if (game.running && ev.touches && ev.touches[0]) {
+            updateTargetFromPointer(ev.touches[0].clientY);
+            castProtego();
+          }
+        }, { passive: true });
+        canvasEl.addEventListener("touchmove", function (ev) {
+          if (game.running && ev.touches && ev.touches[0]) {
+            updateTargetFromPointer(ev.touches[0].clientY);
+          }
+        }, { passive: true });
+
+        document.addEventListener("keydown", function (ev) {
+          if (!game.running) return;
+          if (ev.key === "ArrowUp" || ev.key === "w" || ev.key === "W") {
+            game.keys.up = true;
+          } else if (ev.key === "ArrowDown" || ev.key === "s" || ev.key === "S") {
+            game.keys.down = true;
+          } else if (ev.code === "Space") {
+            ev.preventDefault();
+            castProtego();
+          }
+        });
+        document.addEventListener("keyup", function (ev) {
+          if (ev.key === "ArrowUp" || ev.key === "w" || ev.key === "W") {
+            game.keys.up = false;
+          } else if (ev.key === "ArrowDown" || ev.key === "s" || ev.key === "S") {
+            game.keys.down = false;
+          }
+        });
+
+        if (startBtnEl) {
+          startBtnEl.addEventListener("click", startGame);
+        }
+
+        window.addEventListener("resize", function () {
+          resizeArena();
+          if (!game.running) drawScene();
+        });
+
+        resizeArena();
+        drawScene();
+      }
+    })();
+  </script>
+</body>
+</html>
